@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Para mi niña ❤️</title>
+
+<style>
+
+body{
+
+margin:0;
+
+background:black;
+
+color:white;
+
+font-family:Arial;
+
+overflow-x:hidden;
+
+}
+
+/* INTRO PELÍCULA */
+
+#intro{
+
+position:fixed;
+
+width:100%;
+
+height:100vh;
+
+background:black;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+font-size:22px;
+
+animation:fadeOut 4s forwards;
+
+z-index:10;
+
+}
+
+@keyframes fadeOut{
+
+0%{opacity:1}
+
+80%{opacity:1}
+
+100%{opacity:0;visibility:hidden}
+
+}
+
+/* LOGIN */
+
+#login{
+
+min-height:100vh;
+
+display:flex;
+
+flex-direction:column;
+
+justify-content:center;
+
+align-items:center;
+
+}
+
+input,button{
+
+padding:10px;
+
+border:none;
+
+border-radius:10px;
+
+margin-top:10px;
+
+}
+
+/* CARTA */
+
+#carta{
+
+display:none;
+
+max-width:800px;
+
+margin:auto;
+
+padding:40px;
+
+line-height:1.9;
+
+font-size:18px;
+
+}
+
+/* EFECTO ESCRITURA */
+
+#text{
+
+white-space:pre-wrap;
+
+border-right:2px solid white;
+
+animation:blink 0.7s infinite;
+
+}
+
+@keyframes blink{
+
+50%{border-color:transparent}
+
+}
+
+/* NOMBRE */
+
+#name{
+
+position:fixed;
+
+width:100%;
+
+text-align:center;
+
+top:40%;
+
+font-size:80px;
+
+opacity:0.05;
+
+pointer-events:none;
+
+}
+
+/* CORAZONES */
+
+.heart{
+
+position:fixed;
+
+font-size:18px;
+
+animation:float 1.5s ease-out forwards;
+
+}
+
+@keyframes float{
+
+0%{transform:scale(0.3);opacity:1}
+
+100%{transform:translateY(-120px) scale(1.5);opacity:0}
+
+}
+
+/* HILO ROJO */
+
+#line{
+
+position:fixed;
+
+width:2px;
+
+height:0;
+
+background:red;
+
+left:50%;
+
+top:0;
+
+opacity:0.3;
+
+transition:2s;
+
+}
+
+/* FINAL */
+
+#final{
+
+display:none;
+
+text-align:center;
+
+padding:50px;
+
+}
+
+button.choice{
+
+padding:12px 20px;
+
+margin:10px;
+
+border:none;
+
+border-radius:10px;
+
+cursor:pointer;
+
+}
+
+#noBtn{
+
+position:relative;
+
+background:gray;
+
+}
+
+</style>
+
+</head>
+
+<body onclick="heart(event)">
+
+<!-- INTRO -->
+
+<div id="intro">🎬 Una historia basada en nosotros…</div>
+
+<div id="line"></div>
+
+<div id="name">ALEJANDRA</div>
+
+<!-- MÚSICA -->
+
+<audio id="music" loop>
+
+  <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_c8b7b6f6d6.mp3">
+
+</audio>
+
+<!-- LOGIN -->
+
+<div id="login">
+
+<h2>🔐 Carta privada</h2>
+
+<input type="password" id="password">
+
+<button onclick="startMovie()">Entrar ❤️</button>
+
+</div>
+
+<!-- CARTA -->
+
+<div id="carta">
+
+<h1>Mi niña, mi vida… ❤️</h1>
+
+<div id="text"></div>
+
+</div>
+
+<!-- FINAL -->
+
+<div id="final">
+
+<h2>¿Te quedas conmigo para siempre? 💗</h2>
+
+<button class="choice" onclick="yes()">Sí ❤️</button>
+
+<button class="choice" id="noBtn" onmouseover="run()">No 💔</button>
+
+</div>
+
+<script>
+
+const text = `
+
+No soy bueno expresando todo lo que siento, pero esto es lo más sincero que puedo darte…
+
+Leí tu carta y cuando dijiste que soy tu hilo rojo, sentí algo real entre nosotros.
+
+Tú eres esa persona que cambió mi forma de entender el amor.
+
+No porque seas perfecta, sino porque eres real.
+
+Cuando dices que eres fea… yo no veo eso.
+
+Veo tus ojitos… en los que me pierdo sin darme cuenta.
+
+Veo tu sonrisa… y todo desaparece.
+
+I swear… when I see you smile, everything else disappears.
+
+Si el mundo te pesa… yo quiero ser tu paz.
+
+No me importa si el mundo está en contra de nosotros.
+
+Yo me pongo en contra del mundo contigo.
+
+Porque dejarte no es una opción.
+
+Cada cop que veig un lliri, penso en tu…
+
+Te amo infinito ❤️
+
+`;
+
+let i=0;
+
+/* iniciar película */
+
+function startMovie(){
+
+if(document.getElementById("password").value!=="05110815"){
+
+alert("Contraseña incorrecta 💔");
+
+return;
+
+}
+
+document.getElementById("login").style.display="none";
+
+document.getElementById("carta").style.display="block";
+
+/* música */
+
+let music=document.getElementById("music");
+
+music.volume=0.5;
+
+music.play().catch(()=>{});
+
+/* hilo rojo */
+
+document.getElementById("line").style.height="100vh";
+
+/* escritura */
+
+type();
+
+}
+
+/* efecto máquina de escribir */
+
+function type(){
+
+if(i<text.length){
+
+document.getElementById("text").innerHTML+=text.charAt(i);
+
+i++;
+
+setTimeout(type,35);
+
+}else{
+
+setTimeout(()=>document.getElementById("final").style.display="block",1500);
+
+}
+
+}
+
+/* corazones */
+
+function heart(e){
+
+let h=document.createElement("div");
+
+h.className="heart";
+
+h.innerHTML="💗";
+
+h.style.left=e.clientX+"px";
+
+h.style.top=e.clientY+"px";
+
+document.body.appendChild(h);
+
+setTimeout(()=>h.remove(),1500);
+
+}
+
+/* botón no huye */
+
+function run(){
+
+let b=document.getElementById("noBtn");
+
+b.style.transform=`translate(${Math.random()*250-120}px,${Math.random()*250-120}px)`;
+
+}
+
+/* final */
+
+function yes(){
+
+document.body.innerHTML=`
+
+<div style="display:flex;justify-content:center;align-items:center;height:100vh;background:black;color:#ff4d6d;font-size:28px;text-align:center;">
+
+Eres mi historia favorita ❤️<br><br>
+
+Te amo infinito 💗
+
+</div>`;
+
+}
+
+</script>
+
+</body>
+
+</html>
